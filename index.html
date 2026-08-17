@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern HTML Code Viewer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --border-color: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; flex-direction: column; height: 100vh; background: var(--bg-color); color: var(--text-color); overflow: hidden; }
+        header { background: var(--panel-bg); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+        h1 { font-size: 1.2rem; font-weight: 600; color: var(--accent-color); }
+        .main-container { display: flex; flex: 1; height: calc(100vh - 60px); }
+        .pane { flex: 1; display: flex; flex-direction: column; background: var(--panel-bg); position: relative; }
+        .pane-editor { border-right: 2px solid var(--border-color); }
+        .label { position: absolute; top: 10px; right: 15px; background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; color: #94a3b8; pointer-events: none; z-index: 10; border: 1px solid var(--border-color); }
+        textarea { flex: 1; width: 100%; height: 100%; background: #0b0f19; color: #38bdf8; border: none; padding: 20px; font-family: 'Fira Code', 'Courier New', Courier, monospace; font-size: 15px; line-height: 1.6; outline: none; resize: none; }
+        iframe { flex: 1; width: 100%; height: 100%; border: none; background: #ffffff; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Modern HTML Live Viewer</h1>
+    </header>
+    
+    <div class="main-container">
+        <!-- কোড এডিটর -->
+        <div class="pane pane-editor">
+            <span class="label">HTML CODE</span>
+            <textarea id="editor" placeholder="এখানে কোড লিখুন..." oninput="runCode()"><!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background: #f4f7f6; }
+        h1 { color: #ff4a5a; }
+        p { color: #555; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>হ্যালো ওয়ার্ল্ড!</h1>
+    <p>এটি একটি আধুনিক লাইভ এইচটিএমএল কোড ভিউয়ার।</p>
+</body>
+</html></textarea>
+        </div>
+        
+        <!-- লাইভ প্রিভিউ -->
+        <div class="pane">
+            <span class="label" style="background: #e2e8f0; color: #475569;">PREVIEW</span>
+            <iframe id="preview"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function runCode() {
+            var code = document.getElementById("editor").value;
+            var preview = document.getElementById("preview").contentWindow.document;
+            preview.open();
+            preview.write(code);
+            preview.close();
+        }
+        // প্রথমবার পেজ লোডেই রান করার জন্য
+        window.onload = runCode;
+    </script>
+
+</body>
+</html>
